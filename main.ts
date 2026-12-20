@@ -29,6 +29,12 @@ if (entry.trim().length === 0) {
 if (entry.indexOf("\n") !== -1) {
   throw new Error("Entry must be a single line");
 }
+// One sentence only: the betrayal must land in a single breath, so a
+// second full stop would give the manager time to stop believing it.
+const stops = entry.split(".").length - 1;
+if (stops !== 1 || !entry.endsWith(".")) {
+  throw new Error("Entry must be exactly one sentence");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, { mode: 0o644 });
